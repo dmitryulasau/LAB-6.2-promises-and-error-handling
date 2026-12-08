@@ -1,9 +1,12 @@
 ### How to setup
 
-- `git clone` https://github.com/dmitryulasau/LAB-6.2-promises-and-error-handling.git
-- `cd` LAB-6.2-promises-and-error-handling
-- `npm install`
-- `npm start`
+`git clone https://github.com/dmitryulasau/LAB-6.2-promises-and-error-handling.git
+
+cd LAB-6.2-promises-and-error-handlin
+
+npm install
+
+npm start`
 
 ### Critical Thinking Questions
 
