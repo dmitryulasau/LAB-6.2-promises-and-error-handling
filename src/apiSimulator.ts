@@ -44,11 +44,31 @@ export const fetchProductReviews = (productId: number): Promise<Review[]> => {
 };
 
 // SALES REPORT
+export interface SalesReport {
+  totalSales: number;
+  unitSold: number;
+  averagePrice: number;
+}
+export const fetchSalesReport = (): Promise<SalesReport> => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (Math.random() < 0.8) {
+        resolve({ totalSales: 50000, unitSold: 100, averagePrice: 500 });
+      } else {
+        reject("Failed to fetch sales report");
+      }
+    }, 1000);
+  });
+};
 
-fetchProductCatalog()
-  .then((products) => console.log(products))
-  .catch((error) => console.error(error));
+// fetchProductCatalog()
+//   .then((products) => console.log(products))
+//   .catch((error) => console.error(error));
 
-fetchProductReviews(2)
-  .then((reviews) => console.log(reviews))
-  .catch((error) => console.error(error));
+// fetchProductReviews(2)
+//   .then((reviews) => console.log(reviews))
+//   .catch((error) => console.error(error));
+
+// fetchSalesReport()
+//   .then((report) => console.log(report))
+//   .catch((error) => console.error(error));
