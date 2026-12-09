@@ -9,6 +9,7 @@ npm install
 
 npm start
 ```
+
 ### Critical Thinking Questions
 
 1. Why is it important to handle errors for each individual API call rather than just at the end of the promise chain?
