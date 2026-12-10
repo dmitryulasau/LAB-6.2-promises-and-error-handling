@@ -3,7 +3,7 @@
 ```
 git clone https://github.com/dmitryulasau/LAB-6.2-promises-and-error-handling.git
 
-cd LAB-6.2-promises-and-error-handlin
+cd LAB-6.2-promises-and-error-handling-main
 
 npm install
 
