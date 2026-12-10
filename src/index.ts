@@ -1,5 +1,6 @@
 import { fetchProductCatalog, fetchProductReviews, fetchSalesReport } from "./apiSimulator.js";
 
+
 fetchProductCatalog()
   .then((products) => {
     console.log("Products: ", products);
@@ -20,3 +21,4 @@ fetchProductCatalog()
   .finally(() => {
     console.log("All API calls have been attempted");
   });
+

@@ -4,6 +4,21 @@ export interface Product {
   price: number;
 }
 
+// ERRORS
+export class NetworkError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NetworkError";
+  }
+}
+
+export class DataError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "DataError";
+  }
+}
+
 export const fetchProductCatalog = (): Promise<Product[]> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -13,7 +28,7 @@ export const fetchProductCatalog = (): Promise<Product[]> => {
           { id: 2, name: "Headphones", price: 200 },
         ]);
       } else {
-        reject("Failed to fetch product catalog");
+        reject(new NetworkError("Failed to fetch product catalog"));
       }
     }, 1000);
   });
@@ -37,7 +52,7 @@ export const fetchProductReviews = (productId: number): Promise<Review[]> => {
         ];
         resolve(reviews.filter((review) => review.productId === productId));
       } else {
-        reject(`Failed to fetch reviews for product ID ${productId}`);
+        reject(new NetworkError(`Failed to fetch reviews for product ID ${productId}`));
       }
     }, 1500);
   });
@@ -55,7 +70,7 @@ export const fetchSalesReport = (): Promise<SalesReport> => {
       if (Math.random() < 0.8) {
         resolve({ totalSales: 50000, unitSold: 100, averagePrice: 500 });
       } else {
-        reject("Failed to fetch sales report");
+        reject(new DataError("Missing fields in the API response"));
       }
     }, 1000);
   });
